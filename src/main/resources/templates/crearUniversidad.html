@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="Layout/Layout:: head"></head>
+<body>
+<aside th:replace="Layout/Layout:: navbar"></aside>
+<div class="main">
+    <div class="content">
+        <div class="card" style="max-width:700px">
+            <div class="card-header primary">
+                <div class="card-icon blue"></div>
+                <div><h2>Crear Universidad</h2></div>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/crearUniversidad}" th:object="${objuniversidad}" method="post">
+                    <div class="row g-3">
+
+                        <div class="col-md-8">
+                            <label class="form-label fw-bold">Nombre</label>
+                            <input type="text" class="form-control"
+                                   th:field="*{nombre}"
+                                   placeholder="Nombre de la universidad"/>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">NIT</label>
+                            <input type="text" class="form-control"
+                                   th:field="*{nit}"
+                                   placeholder="NIT"/>
+                        </div>
+
+                        <select class="form-select" th:field="*{estado}">
+                            <option value="">Seleccione estado</option>
+                            <option value="true">Activo</option>
+                            <option value="false">Inactivo</option>
+                        </select>
+                        <div class="col-md-12">
+                            <label class="form-label fw-bold">Descripción</label>
+                            <textarea class="form-control" rows="3"
+                                      th:field="*{descripcion}"
+                                      placeholder="Descripción de la universidad"></textarea>
+                        </div>
+
+                        <div class="col-12 d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                            <a th:href="@{/listarUniversidades}" class="btn btn-secondary">Cancelar</a>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

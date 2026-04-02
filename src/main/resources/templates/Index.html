@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="Layout/Layout :: head"></head>
+
+<body>
+
+<nav th:replace="Layout/Layout :: navbar"></nav>
+<div class="text-center my-4">
+    <h1>Bienvenido a Desarrollo de Software II</h1>
+    <p>Los científicos estudian el mundo como es; los ingenieros creamos el mundo que nunca ha sido.</p>
+    <img th:src="@{/imagenes/bootstrap.jpg}" alt="imag Boo" style="width: 50%; border-radius: 20px">
+</div>
+<div class="card" style="width: 80%">
+    <div class="card-header">
+        Pagina de prueba
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Historia JDC </h5>
+        <p class="card-text">
+            La Fundacion universitaria juan de castellanos es una onstitucion privada de
+            educacion superior de la ciudad de Tunja, en Colombia, que cuneta con un
+            sistema de gestion de la calidad;cuyo nombre es en honor a sacerdote
+            español Juan de Castellanos, fallecido en la ciudad de Tunja.
+        </p>
+        <a href="https://www.jdc.edu.co/" class="btn btn-primary">Visita la juan</a>
+    </div>
+</div>
+<footer th:replace="Layout/Layout:: footer"></footer>
+</body>
+</html>

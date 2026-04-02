@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="Layout/Layout:: head"></head>
+<body>
+<aside th:replace="Layout/Layout:: navbar"></aside>
+<div class="main">
+    <div class="topbar">
+        <div class="topbar-title"><strong th:text="${titulo}">Editar Seccional</strong></div>
+        <a th:href="@{/listarSeccional}" class="btn btn-secondary">← Volver al listado</a>
+    </div>
+    <div class="content">
+        <div class="card">
+            <div class="card-header warning">
+                <div class="card-icon orange">✏️</div>
+                <div>
+                    <h2>Editar Seccional <span class="badge badge-edit">EDITAR</span></h2>
+                    <p>Actualizar información de la sede</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <!-- ✅ Corregido: seccionalActualizar → seccional y editarSeccionalBy → editarSeccional -->
+                <form th:object="${seccional}" th:action="@{/editarSeccional/{id}(id=${seccional.idSeccional})}" method="post">
+                    <input type="hidden" th:field="*{idSeccional}"/>
+                    <div class="form-group">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control" th:field="*{nombre}" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Dirección</label>
+                        <textarea class="form-control" th:field="*{direccion}" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Universidad</label>
+                        <div class="select-wrap">
+                            <select class="form-select" name="idUniversidad" required>
+                                <option value="">Seleccione una universidad</option>
+                                <option th:each="u : ${universidades}"
+                                        th:value="${u.idUniversidad}"
+                                        th:text="${u.nombre}"
+                                        th:selected="${u.idUniversidad == seccional.universidad?.idUniversidad}"></option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary">✔ Actualizar</button>
+                        <a th:href="@{/listarSeccional}" class="btn btn-danger">✕ Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
